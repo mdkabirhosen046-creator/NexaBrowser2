@@ -1122,8 +1122,16 @@ export default function ProfileBrowserWorkspace({
               )}
 
               {currentTab.error && (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800 dark:border-red-900/50 dark:bg-red-950/50 dark:text-red-300">
-                  {currentTab.error}
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800 dark:border-red-900/50 dark:bg-red-950/50 dark:text-red-300">
+                  <span>{currentTab.error}</span>
+                  <button
+                    type="button"
+                    onClick={() => navigateTab(currentTab.url, currentTab.id, true)}
+                    className="inline-flex h-7 items-center gap-1 rounded bg-red-600 px-3 font-medium text-white hover:bg-red-700 whitespace-nowrap"
+                  >
+                    <RefreshCw className="h-3 w-3" />
+                    Retry Request
+                  </button>
                 </div>
               )}
 

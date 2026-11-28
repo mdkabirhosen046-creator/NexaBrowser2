@@ -629,7 +629,7 @@ async function openHttpProxyTunnel(
   password: string,
   targetHost: string,
   targetPort: number,
-  timeoutMs = 5500,
+  timeoutMs = 15000,
 ): Promise<net.Socket> {
   return new Promise((resolve, reject) => {
     const socket =
@@ -686,7 +686,7 @@ async function openSocks5Tunnel(
   password: string,
   targetHost: string,
   targetPort: number,
-  timeoutMs = 5500,
+  timeoutMs = 15000,
 ): Promise<net.Socket> {
   return new Promise((resolve, reject) => {
     const socket = net.connect({ host: proxyIp, port: proxyPort });
@@ -839,7 +839,7 @@ async function requestOverSocket(
           path: targetUrl.toString(),
           headers: reqHeaders,
           agent: sharedHttpKeepAliveAgent,
-          timeout: 5500,
+          timeout: 18000,
         },
         handleRes,
       );
@@ -872,7 +872,7 @@ async function requestOverSocket(
           headers: reqHeaders,
           createConnection: () => tlsSock,
           agent: false,
-          timeout: 5500,
+          timeout: 18000,
         },
         handleRes,
       );
@@ -895,7 +895,7 @@ async function requestOverSocket(
           headers: reqHeaders,
           createConnection: () => tunnelSocket,
           agent: false,
-          timeout: 5500,
+          timeout: 18000,
         },
         handleRes,
       );
@@ -1868,7 +1868,7 @@ async function startServer() {
               proxyPasswordSecret,
               currentUrl.hostname,
               targetPort,
-              4500,
+              12000,
             );
             const proxied = await requestOverSocket(currentUrl, sock, null, sentHeaders);
             statusCode = proxied.statusCode;
@@ -1900,7 +1900,7 @@ async function startServer() {
               proxyPasswordSecret,
               currentUrl.hostname,
               targetPort,
-              4500,
+              12000,
             );
             const proxied = await requestOverSocket(currentUrl, sock, null, sentHeaders);
             statusCode = proxied.statusCode;
@@ -1910,7 +1910,7 @@ async function startServer() {
           }
         } else {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 5000);
+          const timer = setTimeout(() => controller.abort(), 12000);
           const upstream = await fetch(currentUrl.toString(), {
             method: 'GET',
             headers: {

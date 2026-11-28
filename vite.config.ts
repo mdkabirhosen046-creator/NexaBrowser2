@@ -33,12 +33,15 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    optimizeDeps: {
+      include: ['react-is', 'recharts'],
+    },
     build: {
       rollupOptions: {
         output: {
           manualChunks(id) {
             if (id.includes('node_modules/three')) return 'vendor-three';
-            if (id.includes('node_modules/recharts') || id.includes('node_modules/d3-')) {
+            if (id.includes('node_modules/recharts') || id.includes('node_modules/d3-') || id.includes('node_modules/react-is')) {
               return 'vendor-charts';
             }
             if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {

@@ -382,10 +382,11 @@ export default function ProfileBrowserWorkspace({
     if (!window.nexaDesktop) return;
     setDesktopNotice(null);
     try {
-      const config = JSON.parse(buildElectronLaunchConfig(activeProfile));
+      const activeUrl = currentTab && !currentTab.url.startsWith('about:') ? currentTab.url : undefined;
+      const config = JSON.parse(buildElectronLaunchConfig(activeProfile, activeUrl));
       const res = await window.nexaDesktop.launchProfile(config);
       if (res.ok) {
-        setDesktopNotice(`Opened isolated Chromium window (${res.partition || activeProfile.cookieStorage.partitionKey}).`);
+        setDesktopNotice(`Opened isolated Chromium window (${res.partition || activeProfile.cookieStorage.partitionKey}) at ${config.startUrl}.`);
       }
     } catch {
       setDesktopNotice('Failed to open desktop Chromium partition.');
@@ -1137,6 +1138,23 @@ export default function ProfileBrowserWorkspace({
 
               {currentTab.inspectResult && !currentTab.loading && (
                 <div className="space-y-4">
+                  {/* Explanation Banner */}
+                  <div className="flex items-center justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50/80 px-4 py-2.5 text-xs text-blue-900 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-200">
+                    <div className="flex items-center gap-2">
+                      <Globe className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />
+                      <span>
+                        <strong className="font-semibold">Anti-Detect Proxy & Header Inspector:</strong> This view checks outbound headers, TLS fingerprints, and response payloads. To browse interactive web apps directly, click <strong className="font-semibold">Open Native Window</strong> above.
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => window.open(currentTab.inspectResult?.finalUrl || currentTab.url, '_blank')}
+                      className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-3 py-1 text-xs font-medium text-white hover:bg-blue-700 whitespace-nowrap shrink-0"
+                    >
+                      Open in Browser ↗
+                    </button>
+                  </div>
+
                   {/* Status Bar */}
                   <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
                     <div>

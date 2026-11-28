@@ -809,7 +809,7 @@ export function checkFingerprintConsistency(
   return issues;
 }
 
-export function buildElectronLaunchConfig(profile: BrowserProfile): string {
+export function buildElectronLaunchConfig(profile: BrowserProfile, customStartUrl?: string): string {
   const safeProxy =
     profile.proxy.mode !== 'direct' && profile.proxy.host && profile.proxy.port
       ? {
@@ -825,15 +825,17 @@ export function buildElectronLaunchConfig(profile: BrowserProfile): string {
           username: '',
         };
 
-  const defaultStartUrl =
-    profile.bookmarks?.find((b) => /^https?:\/\//i.test(b.url))?.url || 'https://example.com';
+  const startUrl =
+    customStartUrl && /^https?:\/\//i.test(customStartUrl)
+      ? customStartUrl
+      : profile.bookmarks?.find((b) => /^https?:\/\//i.test(b.url))?.url || 'https://example.com';
 
   return JSON.stringify(
     {
       id: profile.id,
       name: profile.name,
       partitionKey: profile.cookieStorage.partitionKey,
-      startUrl: defaultStartUrl,
+      startUrl,
       proxy: safeProxy,
       userAgent: profile.fingerprint.userAgent,
       platform: profile.fingerprint.platform,

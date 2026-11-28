@@ -132,7 +132,7 @@ export function seedInitialData(): void {
   const profileCount = db.prepare('SELECT COUNT(*) AS count FROM profiles').get() as { count: number };
   if (profileCount.count === 0) {
     const insertProxy = db.prepare(
-      `INSERT INTO proxies (
+      `INSERT OR IGNORE INTO proxies (
         id, label, mode, host, port, username, password_secret,
         resolved_ip, country, country_code, city, timezone, isp, status, latency_ms, last_checked_at, created_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -178,7 +178,7 @@ export function seedInitialData(): void {
     );
 
     const insertProfile = db.prepare(
-      `INSERT INTO profiles (
+      `INSERT OR IGNORE INTO profiles (
         id, serial_number, name, group_id, platform_account, notes,
         proxy_json, proxy_password_secret, fingerprint_json, locale_json,
         cookie_storage_json, extensions_json, bookmarks_json, status, trashed, created_at, last_used_at
